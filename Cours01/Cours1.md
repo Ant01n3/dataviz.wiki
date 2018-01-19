@@ -26,7 +26,7 @@ En général le processus de compréhension des données commence par un ensembl
 
 Nous allons voir comment mener à bien ces étapes, et pour cela nous vous proposons d'utiliser un outil simple nommé *Processing*.
 
-![(c) Mark Anderson](Mark_Anderson_DataDisplay.jpg)
+![(c) Mark Anderson](Cours01/Mark_Anderson_DataDisplay.jpg)
 
 ## Processing
 
