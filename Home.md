@@ -4,7 +4,7 @@ Ce cours propose une introduction à la visualisation des masses de données à 
 
 Vous pouvez télécharger l'environnement processing pour Linux, MacOs ou Windows sur le [site de Processing](http://www.processing.org). Le téléchargement est gratuit, Processing est libre et ouvert. La version 3 de Processing est utilisée dans ce cours mais le contenu est compatible avec la version 2.
 
-* [Cours 1](Cours01/Cours1) : Introduction à la visualisation des données et à Processing.
+* [Cours 1](Cours1) : Introduction à la visualisation des données et à Processing.
 * [Cours 2](/Cours02/Cours2) : Cartographier.
 * [Cours 3](/Cours03/Cours3) : Séries temporelles.
 * [Cours 4](/Cours04/Cours4) : Connections et corrélations.
