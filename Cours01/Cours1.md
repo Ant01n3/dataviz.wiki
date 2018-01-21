@@ -230,3 +230,7 @@ String[] lignes = loadString("http://benfry.com/writing/map/locations.tsv");
 PImage image = loadImage("http://benfry.com/writing/map/map.png");
 ```
 
+
+**Exercice 1.1** Implantez trois boutons nommés R, G et B sous forme de rectangles. Vous aurez besoin d'un gestionnaire d'événements `mousePressed()`, et des variables prédéfinies `mouseX` et `mouseY`. Lorsqu'un bouton pressé avec le bouton gauche de la souris on augmente la composante correspondante rouge, vert ou bleu. Avec le bouton droit de la souris on décrémente. Vous aurez besoin de la variable prédéfinie `mouseButton` pour ceci. Assurez-vous de ne pas sortir des bornes `[0,255]` (cherchez la commande `constrain()`).
+
+**Exercice 1.2** Faites en sorte que lorsqu'on appuie sur une touche, on passe en mode HSB et que les trois boutons commandent les composantes de Teinte, Saturation et Valeur (cherchez `colorMode()`).
