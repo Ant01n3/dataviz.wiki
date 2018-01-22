@@ -26,7 +26,7 @@ En général le processus de compréhension des données commence par un ensembl
 
 Nous allons voir comment mener à bien ces étapes, et pour cela nous vous proposons d'utiliser un outil simple nommé *Processing*.
 
-![(c) Mark Anderson](Cours01/Mark_Anderson_DataDisplay.jpg)
+![(c) Mark Anderson](Mark_Anderson_DataDisplay.jpg)
 
 ## Processing
 
@@ -189,16 +189,20 @@ De très nombreux exemples sont disponibles directement dans le menu `File` de P
 La commande `size()` doit apparaître en premier dans chaque croquis car elle conditionne le reste du programme. Elle prédéfinit deux variables `width` et `height` qui permettent d'éviter de modifier tout un croquis si on change d'avis sur sa taille.
 
 ```java
+float w = 50;
+
 size(400, 400);
 // La commande ellipse prend en paramètre la position x et y
 // de l'ellipse suivies des diametres en x et y.
 
 // Pas très pratique pour faire une ellipse centrée :
-ellipse(200, 200, 50, 50);
+ellipse(200, 200, w, w);
 
 // Bien plus pratique si on change la taille du croquis :
 ellipse(width/2, height/2, 50, 50);
 ```
+
+Notez aussi que l'on peut définir des variables qui seront *globales* à tout le croquis au début du programme.
 
 Processing fournit plusieurs modes de rendu, dont celui par défaut utilise l'API Java2D. La commande `size()` peut prendre non pas deux mais trois arguments, le troisième indiquant le moteur de rendu à utiliser. Bien que nous ne les aborderons pas durant ce cours, voici une courte description de chacun :
 
@@ -230,3 +234,6 @@ String[] lignes = loadString("http://benfry.com/writing/map/locations.tsv");
 PImage image = loadImage("http://benfry.com/writing/map/map.png");
 ```
 
+**Exercice 1.1** On cherche à colorer le fond du croquis avec une couleur variable. Implantez trois boutons nommés R, G et B sous forme de rectangles. Vous aurez besoin d'un gestionnaire d'événements `mousePressed()`, et des variables prédéfinies `mouseX` et `mouseY`. Lorsqu'un bouton pressé avec le bouton gauche de la souris on augmente la composante correspondante rouge, vert ou bleu du fond du croquis. Avec le bouton droit de la souris on décrémente. Vous aurez besoin de la variable prédéfinie `mouseButton` pour ceci. Assurez-vous de ne pas sortir des bornes `[0,255]` (cherchez la commande `constrain()`).
+
+**Exercice 1.2** Faites en sorte que lorsqu'on appuie sur une touche, on passe en mode HSB et que les trois boutons commandent les composantes de Teinte, Saturation et Valeur (cherchez `colorMode()`).
