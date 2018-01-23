@@ -6,16 +6,16 @@ De part leur utilisation répandue, les séries temporelles sont un bon point de
 
 * Charger une table de données à partir d'un fichier texte.
 * Analyser le contenu de cette table sous une forme structurée.
-* Calculer les bornes de ces données pour facilité leur représentation.
+* Calculer les bornes de ces données pour faciliter leur représentation.
 * Trouver une représentation appropriée et considérer des alternatives.
 * Affiner la représentation en considérant : le placement, les types, l'épaisseur des lignes et la couleur.
 * Fournir un moyen d'interagir avec les données de façon à qu'il soit aisé de comparer les variables les unes avec les autres ou avec une moyenne de l'ensemble des données.
 
-De plus en plus de portails "open data" s'ouvrent sur Internet, et récupérer des données de ce type est assez facile. Pour ce cours, nous utiliserons un ensemble de donnée indiquant l'évolution de la consommation de lait, de thé et de café entre 1910 et 2004. Le fichier suivant :
+De plus en plus de portails "open data" s'ouvrent sur Internet, et récupérer des données de ce type est assez facile. Pour ce cours, nous utiliserons un ensemble de données indiquant l'évolution de la consommation de lait, de thé et de café entre 1910 et 2004. Le fichier suivant :
 
 [lait-the-cafe.tsv](Cours03/lait-the-cafe.tsv)
 
-contient trois colonnes, une pour le lait, suivi d'une pour le thé, et enfin une pour le café. Chaque ligne à pour titre l'année correspondante :
+contient trois colonnes, une pour le lait, suivie d'une pour le thé, et enfin une pour le café. Chaque ligne a pour titre l'année correspondante :
 
 ```
 Année   Lait    Thé     Café
@@ -223,7 +223,7 @@ Enfin il faut savoir que `createFont()` peut aussi charger une police vectoriell
 
 Il nous reste à permettre de changer la colonne de données affichée. 
 
-**Exercice 3.1** Ajoutez un gestionnaire d'événements permettant de passer à la colonne suivante lorsque la touche `)` est pressée et à la colonne précédente lorsque `(` est pressée.
+**Exercice 3.1** Ajoutez un gestionnaire d'événements permettant de passer à la colonne suivante lorsque la touche `->` est pressée et à la colonne précédente lorsque `<-` est pressée. Pour ce faire vous aurez besoin de la variable prédéfinie `keyCode` et des constantes prédéfinies `LEFT` et `RIGHT`.
 
 ## Dessiner les axes (Affiner)
 
