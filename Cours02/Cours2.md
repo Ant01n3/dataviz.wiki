@@ -191,7 +191,7 @@ Changeons la fonction `dessinerDonnees()` :
 void dessinerDonnees(float x, float y, String cle) {
     float valeur = donnees.getFloat(cle, 1);
     float pourcent = norm(valeur, dmin, dmax);
-    float couleur = lerpColor(#FF4422, #4422CC, pourcent);
+    color couleur = lerpColor(#FF4422, #4422CC, pourcent);
     fill(couleur);
     ellipse(x, y, 15, 15);
 }
