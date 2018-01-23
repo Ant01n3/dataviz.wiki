@@ -70,8 +70,8 @@ int[] annees;
 void setup() {
     donnees = new FloatTable("lait-the-cafe.tsv");
     dmin = 0;
-    dmax = data.getTableMax();
-    annees = int(data.getRowNames());
+    dmax = donnees.getTableMax();
+    annees = int(donnees.getRowNames());
     amin = annees[0];
     amax = annees[annees.length - 1];
 }
