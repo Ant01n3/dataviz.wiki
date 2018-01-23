@@ -9,7 +9,7 @@ De part leur utilisation répandue, les séries temporelles sont un bon point de
 * Calculer les bornes de ces données pour faciliter leur représentation.
 * Trouver une représentation appropriée et considérer des alternatives.
 * Affiner la représentation en considérant : le placement, les types, l'épaisseur des lignes et la couleur.
-* Fournir un moyen d'interagir avec les données de façon à qu'il soit aisé de comparer les variables les unes avec les autres ou avec une moyenne de l'ensemble des données.
+* Fournir un moyen d'interagir avec les données de façon à ce qu'il soit aisé de comparer les variables les unes avec les autres ou avec une moyenne de l'ensemble des données.
 
 De plus en plus de portails "open data" s'ouvrent sur Internet, et récupérer des données de ce type est assez facile. Pour ce cours, nous utiliserons un ensemble de données indiquant l'évolution de la consommation de lait, de thé et de café entre 1910 et 2004. Le fichier suivant :
 
@@ -508,4 +508,9 @@ et retirer toute commande `strokeWeight()`, `stroke()` et `noFill()` de nos mét
 **Exercice 3.5** Lorsqu'on passe d'une courbe à l'autre, les courbes changent sans transition. Cela rend leur comparaison difficile. Utilisez la classe `Integrator` que nous avons déjà utilisé au cours 2 pour réaliser une transition fluide entre les courbes. Notez que le nombre de points de chaque courbe est bien entendu le même. Vous aurez certainement besoin de régler l'attraction des `Integrator` à *0.1* ou *0.2* sous peine de voir leur comportement de "ressort" apparaître.
 
 ![Transitions entre les courbes.](Cours03/SerieTempAnim.gif)
+
+Exercice 3.6 À Rendre On désire réaliser une visualisation interactive et dynamique sur l'évolution de la dépense intérieure d'éducation par niveau d'enseignement depuis 1980.
+Extraire du classeur _suivant_ les données concernées pour générer un fichier tsv.
+Donner une représentation des données intégrant titre, légendes et axes.
+Proposer une solution pour afficher les courbes individuellement ou toutes ensemble.
 
