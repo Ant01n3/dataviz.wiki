@@ -509,9 +509,9 @@ et retirer toute commande `strokeWeight()`, `stroke()` et `noFill()` de nos mét
 
 ![Transitions entre les courbes.](Cours03/SerieTempAnim.gif)
 
-Exercice 3.6 À Rendre. On désire réaliser une visualisation interactive et dynamique sur l'évolution de la dépense intérieure d'éducation par niveau d'enseignement depuis 1980.
+**Exercice 3.6** **À Rendre** On désire réaliser une visualisation interactive et dynamique sur l'évolution de la dépense intérieure d'éducation par niveau d'enseignement depuis 1980.
 
-Extraire du classeur _suivant_ les données concernées pour générer un fichier tsv.
+Extraire du classeur suivant les données concernées pour générer un fichier tsv.
 
 [Évolution Dépense Intéreieure Éducation](Cours03/DIE.xls)
 
