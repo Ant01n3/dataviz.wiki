@@ -51,7 +51,7 @@ float dmin, dmax;
 void setup() {
     donnees = new FloatTable("lait-the-cafe.tsv");
     dmin = 0;
-    dmax = data.getTableMax();
+    dmax = donnees.getTableMax();
 }
 ```
 
