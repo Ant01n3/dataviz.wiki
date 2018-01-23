@@ -513,6 +513,8 @@ Exercice 3.6 À Rendre. On désire réaliser une visualisation interactive et dy
 
 Extraire du classeur _suivant_ les données concernées pour générer un fichier tsv.
 
+[Évolution Dépense Intéreieure Éducation](Cours03/DIE.xls)
+
 Donner une représentation des données intégrant titre, légendes et axes.
 
 Proposer une solution pour afficher les courbes individuellement ou toutes ensemble.
