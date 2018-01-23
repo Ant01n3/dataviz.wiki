@@ -1,6 +1,6 @@
 # Cours 2 - Cartographier
 
-Afin de découvrir les bases de la lecture de données, leur affichage et les interactions de base, nous allons utiliser une carte des états-unis et un ensemble de données des cinquante états. Nous pourrions réaliser ce genre de cartographie avec un logiciel dédié, voire même à la main, mais ce sera une bonne base pour la suite.
+Afin de découvrir les bases de la lecture de données, leur affichage et les interactions de base, nous allons utiliser une carte des États-Unis et un ensemble de données des cinquante états. Nous pourrions réaliser ce genre de cartographie avec un logiciel dédié, voire même à la main, mais ce sera une bonne base pour la suite.
 
 Nous verrons comment créer des représentations qui se mettent à jour et comment les interactions peuvent fournir des couches additionnelles d'information.
 
@@ -23,7 +23,7 @@ PImage carte;
 
 void setup() {
     size(640, 400);
-    carte = loadImage("map.png");
+    carte = loadImage("carte.png");
 }
 
 void draw() {
@@ -78,7 +78,7 @@ void draw() {
 }
 ```
 
-![Carte des états-unis, chaque centre d'état est dessiné](Cours02/carte1.jpg)
+![Carte des États-Unis, chaque centre d'état est dessiné](Cours02/carte1.jpg)
 
 Les fonctions suivantes sont nouvelles :
 
@@ -94,7 +94,7 @@ Nous allons ensuite charger un ensemble de données devant apparaître sur la ca
 
 [hasard.tsv](Cours02/hasard.tsv)
 
-Il est important de déterminer les valeurs minimales et maximales. Cet intervalle nous permettra des les associer à d'autres caractéristiques comme la couleur ou la taille d'éléments graphiques.
+Il est important de déterminer les valeurs minimales et maximales. Cet intervalle nous permettra de les associer à d'autres caractéristiques comme la couleur ou la taille d'éléments graphiques.
 
 Nous pouvons faire ceci dans le code d'initialisation, mais nous allons introduire une nouvelle fonction pour cela :
 
@@ -232,7 +232,7 @@ Vous ne devriez avoir à changer que la fonction `dessinerDonness()` ou a créer
 
 Dans l'exercice précédent nous avons utilisés deux indicateurs pour une seule dimension de donnée. Pour des données simples cela rend les choses bien plus lisibles. Mais nous pourrions avoir à traiter des données à deux dimensions, auquel cas couleur et taille pourraient être plus pratique à associer à chaque dimension. 
 
-Afin de conserver la taille pour une autre dimension de donnée, nous pourrions à la placer utiliser la transparence, ou canal alpha pour les couleurs. Les couleurs en Processing sont définies par un triplet RVB ou un quadruplet RVBA, ou le A indique la transparence plus cette valeur est proche de zéro plus la couleur est transparente. Par exemple :
+Afin de conserver la taille pour une autre dimension de donnée, nous pourrions à la place utiliser la transparence (ou canal alpha) pour les couleurs. Les couleurs en Processing sont définies par un triplet RVB ou un quadruplet RVBA, ou le A indique la transparence plus cette valeur est proche de zéro plus la couleur est transparente. Par exemple :
 
 ```java
 fill(255, 0, 0, 128);
@@ -432,7 +432,7 @@ Integrator i = new Integrator(valeurInit, 0.5, 0.2);
 
 Le premier jeu de donnée indique le nombre de fans de Game of Thrones dans chaque région. Le second jeu de donnée fournit un chiffre entre 1 et 4 indiquant quelle maison est préférée majoritairement par les fans de cette région (1 Barathéon, 2 Targaryen, 3 Stark, 4 Lannister). 
 
-Trouvez la carte d'un pays de votre choix (autre que les états-unis) divisée en régions. Créez un fichier *fans.tsv* indiquant pour chaque région le nombre de fans de GoT. Créez un autre fichier *maisons.tsv* indiquant pour chaque région la maison majoritairement favorite des fans. Vous pouvez bien sûr remplir ces fichiers aléatoirement. 
+Trouvez la carte d'un pays de votre choix (autre que les États-Unis) divisée en régions. Créez un fichier *fans.tsv* indiquant pour chaque région le nombre de fans de GoT. Créez un autre fichier *maisons.tsv* indiquant pour chaque région la maison majoritairement favorite des fans. Vous pouvez bien sûr remplir ces fichiers aléatoirement. 
 
 La visualisation doit indiquer visuellement pour chaque région les deux valeurs, nombre de fans, maison majoritaire, vous pouvez le faire avec la technique de votre choix (taille-couleur, taille-images, transparence-couleur, etc.).
 
