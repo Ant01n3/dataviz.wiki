@@ -513,7 +513,7 @@ et retirer toute commande `strokeWeight()`, `stroke()` et `noFill()` de nos mét
 
 Extraire du classeur suivant les données concernées pour générer un fichier tsv.
 
-[Évolution Dépense Intéreieure Éducation](Cours03/DIE.xls)
+[Évolution Dépense Intérieure Éducation](Cours03/DIE.xls)
 
 Donner une représentation des données intégrant titre, légendes et axes.
 
