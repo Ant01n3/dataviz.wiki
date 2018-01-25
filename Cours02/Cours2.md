@@ -420,7 +420,7 @@ void setup() {
 }
 ```
 
-La seconde technique pour gérer la vitesse consiste à paramétrer les intégrateurs : ces derniers simulent un ressort. La valeur cible est la taille au repos du ressort. On peut régler la friction et le degré d'attraction. Les valeurs par défaut sont 0.5 pour le friction et 0.2 pour l'attraction :
+La seconde technique pour gérer la vitesse consiste à paramétrer les intégrateurs : ces derniers simulent un ressort. La valeur cible est la taille au repos du ressort. On peut régler la friction et le degré d'attraction. Les valeurs par défaut sont 0.5 pour la friction et 0.2 pour l'attraction :
 
 ```java
 Integrator i = new Integrator(valeurInit, 0.5, 0.2);
