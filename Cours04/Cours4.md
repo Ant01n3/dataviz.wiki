@@ -137,16 +137,14 @@ String[] chargerClassements(int annee, int mois, int jour) {
 
 void lireClassements(String fichier, PrintWriter writer) {
     String[] lignes = loadStrings(fichier);
-    Pattern p = Pattern.compile("\\s+([\\w\\d]+):\\s'(.*)',?");
-
     String code = "";
     int wins = 0;
     int losses = 0;
     for(int i=0; i < lignes.length; i++) {
-        Matcher m = p.matcher(lignes[i]);
-        if(m.matches()) {
-            String attr = m.group(1);
-            String valeur =  m.group(2);
+        String[] matches = match(lignes[i], "\\s+([\\w\\d]+):\\s'(.*)',?");
+        if(matches != null) {
+            String attr = matches[1];
+            String valeur =  matches[2];
 
             if(attr.equals("code")) {
                 code = valeur;
@@ -162,7 +160,6 @@ void lireClassements(String fichier, PrintWriter writer) {
             }
         }
     }
-
 }
 ```
 

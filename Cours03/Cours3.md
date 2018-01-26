@@ -497,7 +497,7 @@ et retirer toute commande `strokeWeight()`, `stroke()` et `noFill()` de nos mét
 
 ![Une ligne continue et des points de données](Cours03/cafe3.png)
 
-**Exercice 3.3** Réalisez un affiche de le diagramme sous la forme d'une aire en coloriant tout ce qui est sous la courbe. Assurez-vous que les lignes de grille sont encore visibles.
+**Exercice 3.3** Réalisez un affichage du diagramme sous la forme d'une aire en coloriant tout ce qui est sous la courbe. Assurez-vous que les lignes de grille sont encore visibles.
 
 ![Remplissage sous la courbe](Cours03/ex_3_3.png)
 
