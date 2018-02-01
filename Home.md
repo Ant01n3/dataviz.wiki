@@ -9,4 +9,3 @@ Vous pouvez télécharger l'environnement processing pour Linux, MacOs ou Window
 * [Cours 3](Cours3) : Séries temporelles.
 * [Cours 4](Cours4) : Connections et corrélations.
 * [Cours 5](Cours5) : Arbres, hiérarchies et récursion.
-* [Cours 6](Cours6) : Graphes et réseaux.
