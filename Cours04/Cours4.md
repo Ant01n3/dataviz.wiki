@@ -14,7 +14,7 @@ En 2004, les Boston Red Sox ont gagné les World Series après 86 ans de défait
 
 Ici nous ne réaliserons donc pas toute la phase, délicate et laborieuse, permettant de retrouver les données. Ces dernières se trouvent sur plusieurs sites, ces derniers sont susceptibles de changer, et les données sont souvent peu structurées, ou d'une manière qui ne nous est pas pratique.
 
-Nous aurons donc des donnée pré-traitées, pour les noms des équipes et leurs abréviations :
+Nous aurons donc des données pré-traitées, pour les noms des équipes et leurs abréviations :
 
 [equipes.tsv](Cours04/equipes.tsv)
 
