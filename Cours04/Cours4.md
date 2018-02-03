@@ -180,7 +180,7 @@ class ListeClassements extends RankedList {
             int index = indexEquipe(parties[0]);
             int wins = parseInt(parties[1]);
             int losses = parseInt(parties[2]);
-            value[index] = (float) wins / (float) (win+losses);
+            value[index] = (float) wins / (float) (wins+losses);
             title[index] = wins + "_" + losses;
         }
         update();
