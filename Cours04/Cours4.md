@@ -2,19 +2,19 @@
 
 Les données qui varient à travers plusieurs dimensions sont communes, et il est difficile de les représenter sur des diagrammes traditionnels exploitant les deux dimensions de l'écran. En particulier on a souvent une variable indépendante et une variable liée qui changent au cours du temps. De nombreuses techniques existent pour représenter le changement, parmi lesquelles l'*animation* est une des plus appréciées.
 
-Dans ce cours nous allons réaliser un affichage des résultats de base-ball pour explorer comment les relations peuvent être instantanément figurées grâce à la disposition spatiale des données, les éléments visuels tels que de simples lignes ou des icônes, et l'animation. 
+Dans ce cours nous allons réaliser un affichage des résultats de baseball pour explorer comment les relations peuvent être instantanément figurées grâce à la disposition spatiale des données, les éléments visuels tels que de simples lignes ou des icônes, et l'animation. 
 
-Bien entendu, il n'est pas nécessaire de connaître le base-ball pour suivre ce chapitre, il se concentre plus sur les données que le jeu lui-même. L'une des difficultés majeures de l'exercice n'est pas visible ici, il s'agit de l'acquisition des données. C'est en général en traversant des fichiers HTML, des feuilles de calcul de tableur ou des sources de données disponibles à travers des API web que l'on obtient ces données. Ici nous les aurons déjà sous forme de fichier `.tsv`.
+Bien entendu, il n'est pas nécessaire de connaître le baseball pour suivre ce chapitre, il se concentre plus sur les données que le jeu lui-même. L'une des difficultés majeures de l'exercice n'est pas visible ici, il s'agit de l'acquisition des données. C'est en général en traversant des fichiers HTML, des feuilles de calcul de tableur ou des sources de données disponibles à travers des API web que l'on obtient ces données. Ici nous les aurons déjà sous forme de fichier `.tsv`.
 
 ## Le problème
 
-En 2004, les Boston Red Sox ont gagné les World Series après 86 ans de défaites d'affilée. Pourtant les Red Sox sont la deuxième équipe la mieux payée  en base-ball. On peut alors se poser la question des relations entre le salaire et la performance des équipes individuelles.
+En 2004, les Boston Red Sox ont gagné les World Series après 86 ans de défaites d'affilée. Pourtant les Red Sox sont la deuxième équipe la mieux payée en baseball. On peut alors se poser la question des relations entre le salaire et la performance des équipes individuelles.
 
 ## Les données 
 
 Ici nous ne réaliserons donc pas toute la phase, délicate et laborieuse, permettant de retrouver les données. Ces dernières se trouvent sur plusieurs sites, ces derniers sont susceptibles de changer, et les données sont souvent peu structurées, ou d'une manière qui ne nous est pas pratique.
 
-Nous aurons donc des donnée pré-traitées, pour les noms des équipes et leurs abréviations :
+Nous aurons donc des données pré-traitées, pour les noms des équipes et leurs abréviations :
 
 [equipes.tsv](Cours04/equipes.tsv)
 
@@ -22,7 +22,7 @@ pour les salaires :
 
 [salaires.tsv](Cours04/salaires.tsv)
 
-Enfin, afin de rendre l'affichage plus intéressant, nous aurons aussi une liste d'icônes pour chaque équipe.
+Enfin, afin de rendre l'affichage plus intéressant, nous aurons aussi une liste d'icônes pour chaque équipe :
 
 [small.zip](Cours04/small.zip)
 
@@ -60,11 +60,11 @@ int indexEquipe(String code) {
 }
 ```
 
-L'ordre dans lequel les noms apparaissent et les salaires que nous lirons par la suite, ou les classements qui changerons au jour le jour, n'est pas forcément le même. Afin de le retrouver, nous mettons en place une table de correspondance entre les codes des équipes et leur indice. Nous pourrons ensuite travailler avec les codes. Chaque code pointe sur un indice entre 0 et 29. La fonction `indexEquipe()` permet d'accéder à cette association.
+L'ordre dans lequel les noms apparaissent et les salaires que nous lirons par la suite, ou les classements qui changeront au jour le jour, n'est pas forcément le même. Afin de le retrouver, nous mettons en place une table de correspondance entre les codes des équipes et leur indice. Nous pourrons ensuite travailler avec les codes. Chaque code pointe sur un indice entre 0 et 29. La fonction `indexEquipe()` permet d'accéder à cette association.
 
 ### Les salaires
 
-Nous allons organiser les données de salaire en une liste de valeurs triée, tout comme les classements. Nous allons utiliser une classe pour effectuer ces classements, et cette fois ce sera une classe *Java*, car nous allons utiliser l'héritage pour l'étendre :
+Nous allons organiser les données de salaire en une liste triée de valeurs, tout comme les classements. Nous allons utiliser une classe pour effectuer ces classements, et cette fois ce sera une classe *Java*, car nous allons utiliser l'héritage pour l'étendre :
 
 [RankedList.java](Cours04/RankedList.java)
 
@@ -91,7 +91,7 @@ class ListeSalaires extends RankedList {
 }
 ```
 
-Ce code a pour but principal de convertir les données du fichier `.tsv` qui sont dans un format spécifique à la façon dont `RankedList` les utilise. La classe `RankedList` contient à la fois les données (`value`), mais aussi la même liste avec des valeurs qu'on qualifie "d'affichage" (`title`) afin de présenter les données formatées aux utilisateurs, ainsi qu'un tableau de classement des données qui est mis-à-jour avec `update()`. L'ordre ici est décroissant d'où le paramètre `false` passé au super-constructeur. 
+Ce code a pour but principal de convertir les données du fichier `.tsv` qui sont dans un format spécifique à la façon dont `RankedList` les utilise. La classe `RankedList` contient à la fois les données (`value`), mais aussi la même liste avec des valeurs qu'on qualifie "d'affichage" (`title`) afin de présenter les données formatées aux utilisateurs, ainsi qu'un tableau de classement des données qui est mis à jour avec `update()`. L'ordre ici est décroissant d'où le paramètre `false` passé au super-constructeur. 
 
 Enfin, dans l'onglet principal nous pouvons ajouter :
 
@@ -165,7 +165,7 @@ void lireClassements(String fichier, PrintWriter writer) {
 
 Ce code est singulièrement plus compliqué, mais très utile. Soit un fichier de classement pour l'année, le mois et le jour donnés existe et il est chargé, sinon ce fichier est créé en téléchargeant les données sur le site *mlb.mlb.com*. L'accès aux données de ce site à singulièrement été rendu plus délicat et des données sont téléchargeables uniquement pour les années 1999 à 2011. Mais cela suffira pour notre exemple. Les fichiers recherchés ou créés ont la forme `20070502.tsv` par exemple pour le 2 mai 2007.
 
-Ce code nous apprend aussi comment télécharger les données et les analyser à partir d'Internet. Enfin il nous apprend à créer facilement un fichier `.tlv` correspondant. La grande difficulté en général dans cet exercice consiste à connaitre et analyser les données provenant d'Internet, souvent sans documentation. Ici ce travail est déjà réalisé. Qui plus est, comme c'est le cas ici, les sites fournissant ces données peuvent en changer l'accès ou le format sans prévenir.
+Ce code nous apprend aussi comment télécharger les données et les analyser à partir d'Internet. Enfin il nous apprend à créer facilement un fichier `.tlv` correspondant. La grande difficulté en général dans cet exercice consiste à connaître et analyser les données provenant d'Internet, souvent sans documentation. Ici ce travail est déjà réalisé. Qui plus est, comme c'est le cas ici, les sites fournissant ces données peuvent en changer l'accès ou le format sans prévenir.
 
 Notez l'utilisation de `dataPath()` qui à partir du nom du fichier retrouve le chemin complet en complétant avec celui du croquis. Cela nous permet d'utiliser la classe de Java `File` qui n'a aucune connaissance implicite des fichiers gérés par Processing.
 
@@ -180,7 +180,7 @@ class ListeClassements extends RankedList {
             int index = indexEquipe(parties[0]);
             int wins = parseInt(parties[1]);
             int losses = parseInt(parties[2]);
-            value[index] = (float) wins / (float) (win+losses);
+            value[index] = (float) wins / (float) (wins+losses);
             title[index] = wins + "_" + losses;
         }
         update();
@@ -246,10 +246,50 @@ Rien de graphique n’apparaîtra, mais il est bon de tester votre code. La lign
 ## Afficher les résultats (représenter)
 
 Avec ce que nous avons collecté précédemment, nous pouvons commencer à penser à représenter nos données. Nous avons deux colonnes de données : les scores et les salaires, ainsi que des logos pour agrémenter l'affichage. 
+void draw() {
+  background(255);
+  smooth();
+  translate(BORDS, BORDS);
+  float gaucheX = 160;
+  float droiteX = 335;
+  textAlign(LEFT, CENTER);
+  for(int i=0; i<nequipes; i++) {
+    fill(0);
+    float classementY = classements.getRank(i) * HLIGNE + DEMI_HLIGNE;
+    image(logos[i], 0, classementY - logoh/2, logow, logoh);
+    text(noms[i], 28, classementY);
+    text(classements.getTitle(i), 115, classementY);
+    float salaireY = salaires.getRank(i) * HLIGNE + DEMI_HLIGNE;
+    stroke(0);
+    line(gaucheX, classementY, droiteX, salaireY);
+    text(salaires.getTitle(i), droiteX + 10, salaireY);
+  }
 
-Il semblerait assez direct, avec deux colonnes, et donc deux variables importantes (scores et salaire), d'utiliser les axes X et Y. Mais la *question* que l'on se pose ici n'est pas simplement est-ce que les scores et les salaires sont corrélés, et donc un affichage par points en XY n'est pas des plus indiqués.
+}
+void draw() {
+  background(255);
+  smooth();
+  translate(BORDS, BORDS);
+  float gaucheX = 160;
+  float droiteX = 335;
+  textAlign(LEFT, CENTER);
+  for(int i=0; i<nequipes; i++) {
+    fill(0);
+    float classementY = classements.getRank(i) * HLIGNE + DEMI_HLIGNE;
+    image(logos[i], 0, classementY - logoh/2, logow, logoh);
+    text(noms[i], 28, classementY);
+    text(classements.getTitle(i), 115, classementY);
+    float salaireY = salaires.getRank(i) * HLIGNE + DEMI_HLIGNE;
+    stroke(0);
+    line(gaucheX, classementY, droiteX, salaireY);
+    text(salaires.getTitle(i), droiteX + 10, salaireY);
+  }
 
-Notre question implique un classement, car nous comparons les équipes, et les classements se font usuellement en liste. Nous allons donc commencer par classer les deux listes en ordre décroissant, et ensuite nous *connecterons* chaque score d'une équipe avec son salaire par une ligne. la partie importante de cet affichage en seront donc pas les listes, mais bien les *lignes de connexion*.
+}
+
+Il semblerait assez direct, avec deux colonnes, et donc deux variables importantes (scores et salaires), d'utiliser les axes X et Y. Mais la *question* que l'on se pose ici n'est pas simplement "*est-ce que les scores et les salaires sont corrélés ?*", et donc un affichage par points en XY n'est pas des plus indiqués.
+
+Notre question implique un classement, car nous comparons les équipes, et les classements se font usuellement en liste. Nous allons donc commencer par classer les deux listes en ordre décroissant, et ensuite nous *connecterons* chaque score d'une équipe avec son salaire par une ligne. La partie importante de cet affichage n'en seront donc pas les listes, mais bien les *lignes de connexion*.
 
 Tout le reste de ce cours se portera, une fois cet affichage de base réalisé, sur la façon dont nous pouvons rendre les choses plus lisibles et compréhensibles grâce à ces connexions.
 
@@ -284,33 +324,33 @@ void draw() {
 
 La commande `translate()` est nouvelle ici. Elle transporte l'origine `(0,0)` en `(30, 30)`. Cela nous donne un léger espace à gauche et en haut qui sera laissé vide. Les valeurs de `BORDS`, `gaucheX` (position de départ en X à gauche) et `droiteX` (idem à droite), sont déterminées par essai-erreur, mais une technique permettant de trouver les valeurs max des colonnes serait à prévoir !
 
-Nous pouvons commencer à analyser les données un peu plus facilement avec cette représentation. On constate par exemple que les *Boston Red Sox* sont payés correctement au vu de leurs résultats (ils sont en haut du classement) et une ligne assez horizontale part vers leur salaire. En revanche, les *New York Yankees* sont classés très bas pour leur salaire : Une ligne diagonale traverse le diagramme. Et l'équipe de *Cleveland* est très peu rémunérée alors qu'elle a parmi les meilleurs résultats.
+Nous pouvons commencer à analyser les données un peu plus facilement avec cette représentation. On constate par exemple que les *Boston Red Sox* sont payés correctement au vu de leurs résultats (ils sont en haut du classement) et une ligne assez horizontale part vers leur salaire. En revanche, les *New York Yankees* sont classés très bas pour leur salaire : Une ligne diagonale traverse le diagramme. Et l'équipe de *Cleveland* est très peu rémunérée alors que son résultat est parmi les meilleurs résultats.
 
 ## Affiner l'affichage
 
 Si on regarde bien, une ligne dont la pente monte de gauche à droite, indique qu'une équipe gagne un bon salaire pour des résultats moins bons, et inversement pour une ligne dont la pente descend. C'est la question basique que l'on peut se poser avec un tel affichage : l'équipe dépense-t-elle bien ses recettes ? Et la réponse étant oui ou non, un choix de couleur pourrait nous aider.
 
-**Exercice 4.1** Assurez vous que les lignes sont en rouge pour les équipes qui dépense mal ses recettes, et en bleu sinon.
+**Exercice 4.1** Assurez vous que les lignes sont en rouge pour les équipes qui dépensent mal leurs recettes, et en bleu sinon.
 
-![Les équipes dépensent-elle bien leurs recettes ?](Cours04/bb_ex_4_1.png)
+![Les équipes dépensent-elles bien leurs recettes ?](Cours04/bb_ex_4_1.png)
 
 Mais nous pourrions rendre l'affichage encore plus informatif, en montrant l'importance des salaires des équipes. Pour cela, nous pourrions par exemple faire varier l'épaisseur des lignes en fonction de l'importance du salaire.
 
-**Exercice 4.2** Assurez vous que les équipes qui touchent un salaire maximal ont des lignes d'épaisseur importante (disons 6 pixels), et inversement des équipes qui touchent un salaire minimal ont des lignes d'épaisseur faible (disons *0.25* pixels). La fonction `map()`, une fois de plus, pourrait vous être très utile...
+**Exercice 4.2** Assurez vous que les équipes qui touchent un salaire maximal ont des lignes d'épaisseur importante (disons 6 pixels), et inversement que les équipes qui touchent un salaire minimal ont des lignes d'épaisseur faible (disons *0.25* pixels). La fonction `map()`, une fois de plus, pourrait vous être très utile...
 
 ![Importance des salaires](Cours04/bb_ex_4_2.png)
 
 Notez comme les *New York Yankee* ressortent aussitôt.
 
-**Exercice 4.3** Vous pouvez essayer de trouver une meilleure police de caractères afin de rendre l'affichage plus attrayant. Attention cependant, la version que nous utilisons ici nous donnes des chiffres à espacement fixe, ce qui permet de plus facilement les comparer. Jouez aussi avec la couleur du texte pour le rendre moins proéminent.
+**Exercice 4.3** Vous pouvez essayer de trouver une meilleure police de caractères afin de rendre l'affichage plus attrayant. Attention cependant, la version que nous utilisons ici nous donne des chiffres à espacement fixe, ce qui permet de les comparer plus facilement. Jouez aussi avec la couleur du texte pour le rendre moins proéminent.
 
 ## Rendre les choses interactives
 
-**Exercice 4.4** **à rendre** Une saison de compétition de base ball commence début avril et se termine fin septembre. Assurez-vous d'afficher un sélecteur de jour permettant d'afficher chaque jour d'une saison de l'année 2007 sous la forme d'une tiret. Lorsque l'utilisateur clique sur le tiret d'un jour, les données de ce dernier sont affichées. La date en texte du jour doit aussi s'afficher sous le tiret correspondant.
+**Exercice 4.4** **à rendre** Une saison de compétition de baseball commence début avril et se termine fin septembre. Assurez-vous d'afficher un sélecteur de jour permettant d'afficher chaque jour d'une saison de l'année 2007 sous la forme d'un tiret. Lorsque l'utilisateur clique sur le tiret d'un jour, les données de ce dernier sont affichées. La date en texte du jour doit aussi s'afficher sous le tiret correspondant.
 
 ![Un sélecteur de dates](Cours04/bb_ex_4_4.png)
 
-La manipulation des dates est vite problématique si elle reste sous la forme jour-mois-année. Une meilleur option est d'utiliser les dates au format `long` sous la forme d'un nombre de millisecondes pour les stocker, puis de les retransformer en date standard avec la classe `DateFormat` ou `SimpleDateFormat` de Java ainsi que `Date` ensuite.
+La manipulation des dates est vite problématique si elle reste sous la forme jour-mois-année. Une meilleure option est d'utiliser les dates au format `long` sous la forme d'un nombre de millisecondes pour les stocker, puis de les transformer à nouveau en date standard avec la classe `DateFormat` ou `SimpleDateFormat` de Java ainsi que `Date` ensuite.
 
 Par exemple, voici quelques fonctions utiles :
 
