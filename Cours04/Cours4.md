@@ -223,7 +223,7 @@ Par défaut les logos donnés ici font 38 pixels de large sur 45 de haut. Il y a
 
 ### Fin du setup
 
-Nous pouvons enfin finaliser le `setup()` :
+Nous pouvons maintenant finaliser le `setup()` :
 
 ```java
 PFont font;
