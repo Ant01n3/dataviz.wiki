@@ -246,46 +246,6 @@ Rien de graphique n’apparaîtra, mais il est bon de tester votre code. La lign
 ## Afficher les résultats (représenter)
 
 Avec ce que nous avons collecté précédemment, nous pouvons commencer à penser à représenter nos données. Nous avons deux colonnes de données : les scores et les salaires, ainsi que des logos pour agrémenter l'affichage. 
-void draw() {
-  background(255);
-  smooth();
-  translate(BORDS, BORDS);
-  float gaucheX = 160;
-  float droiteX = 335;
-  textAlign(LEFT, CENTER);
-  for(int i=0; i<nequipes; i++) {
-    fill(0);
-    float classementY = classements.getRank(i) * HLIGNE + DEMI_HLIGNE;
-    image(logos[i], 0, classementY - logoh/2, logow, logoh);
-    text(noms[i], 28, classementY);
-    text(classements.getTitle(i), 115, classementY);
-    float salaireY = salaires.getRank(i) * HLIGNE + DEMI_HLIGNE;
-    stroke(0);
-    line(gaucheX, classementY, droiteX, salaireY);
-    text(salaires.getTitle(i), droiteX + 10, salaireY);
-  }
-
-}
-void draw() {
-  background(255);
-  smooth();
-  translate(BORDS, BORDS);
-  float gaucheX = 160;
-  float droiteX = 335;
-  textAlign(LEFT, CENTER);
-  for(int i=0; i<nequipes; i++) {
-    fill(0);
-    float classementY = classements.getRank(i) * HLIGNE + DEMI_HLIGNE;
-    image(logos[i], 0, classementY - logoh/2, logow, logoh);
-    text(noms[i], 28, classementY);
-    text(classements.getTitle(i), 115, classementY);
-    float salaireY = salaires.getRank(i) * HLIGNE + DEMI_HLIGNE;
-    stroke(0);
-    line(gaucheX, classementY, droiteX, salaireY);
-    text(salaires.getTitle(i), droiteX + 10, salaireY);
-  }
-
-}
 
 Il semblerait assez direct, avec deux colonnes, et donc deux variables importantes (scores et salaires), d'utiliser les axes X et Y. Mais la *question* que l'on se pose ici n'est pas simplement "*est-ce que les scores et les salaires sont corrélés ?*", et donc un affichage par points en XY n'est pas des plus indiqués.
 
