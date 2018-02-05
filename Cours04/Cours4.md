@@ -356,7 +356,7 @@ Par exemple, voici quelques fonctions utiles :
 
 ```java
 // Créer un format de date.
-DateFormat format = new SimpleDateFormat("yyyymmdd");
+DateFormat format = new SimpleDateFormat("yyyyMMdd");
 // Lit une chaîne de caractères dans ce format et la convertit en objet Date.
 Date date = format.parse("20070401");
 // Obtient le nombre de millisecondes écoulées depuis le 1 janvier 1970 et la date.
