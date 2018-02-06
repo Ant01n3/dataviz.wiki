@@ -665,6 +665,7 @@ color c;
 float teinte;
 float valeur;
 ```
+
 La fonction `majCouleur()` règle la couleur d'un élément en fonction de la couleur de son parent, et uniquement pour le niveau supérieur, nous utiliserons des teintes différentes. Pour les niveaux additionnels, des ombrages de la teinte seront utilisés :
 
 ```java
@@ -708,10 +709,10 @@ Le dessin des bordures pour chaque fichier n'est plus utile, ajoutez aussi `noSt
 
 ## Affiner encore l'affichage
 
-**Exercice 5.1** **à rendre** Notre affichage commence à être lisible mais une difficulté se pose : il est parfois difficile de savoir dans quel répertoire on se trouve. Pouvez vous ajouter une bordure ou un titre spécifique autour du répertoire courant où se trouve la souris ?
+**Exercice 5.2** **à rendre** Notre affichage commence à être lisible mais une difficulté se pose : il est parfois difficile de savoir dans quel répertoire on se trouve. Pouvez vous ajouter une bordure ou un titre spécifique autour du répertoire courant où se trouve la souris ?
 
-**Exercice 5.2** **à rendre** Les variations d'intensité de couleur (la partie valeur du modèle de couleur TSV) sont actuellement aléatoires. Il serait plus utile qu'elles aient un sens. Pouvez vous utiliser l'intensité pour indiquer l'âge relatif des fichiers d'un répertoire ? (Utilisez la méthode `File.lastModified()`). Bien entendu parfois les fichiers sont tous à la même date. Dans ce cas, il serait intéressant de les trier par date et d'utiliser l'ordre comme échelle de valeur d'intensité. Certains répertoires contiennent des fichiers dont les dates sont très éloignées. Certains fichiers sont très vieux, d'autres très récents. Une échelle de valeurs logarithmique peut alors être utile.
+**Exercice 5.3** **à rendre** Les variations d'intensité de couleur (la partie valeur du modèle de couleur TSV) sont actuellement aléatoires. Il serait plus utile qu'elles aient un sens. Pouvez vous utiliser l'intensité pour indiquer l'âge relatif des fichiers d'un répertoire ? (Utilisez la méthode `File.lastModified()`). Bien entendu parfois les fichiers sont tous à la même date. Dans ce cas, il serait intéressant de les trier par date et d'utiliser l'ordre comme échelle de valeur d'intensité. Certains répertoires contiennent des fichiers dont les dates sont très éloignées. Certains fichiers sont très vieux, d'autres très récents. Une échelle de valeurs logarithmique peut alors être utile.
 
-**Exercice 5.3** **à rendre** En I.A. vous apprenez à implanter des méthodes de résolution du problème des *n-reines*. Réalisez une infographie permettant de visualiser le temps *moyen* de calcul d'UNE solution en fonction de `n`. Vous aurez donc une *série temporelle* avec sur l'axe des Y le temps de calcul et sur l'axe des X la taille du problème `n`. Au fil des nouvelles techniques de résolution, assurez vous que l'on peut passer à une autre courbe, et les superposer pour les comparer.
+**Exercice 5.4** **à rendre** En I.A. vous apprenez à implanter des méthodes de résolution du problème des *n-reines*. Réalisez une infographie permettant de visualiser le temps *moyen* de calcul d'UNE solution en fonction de `n`. Vous aurez donc une *série temporelle* avec sur l'axe des Y le temps de calcul et sur l'axe des X la taille du problème `n`. Au fil des nouvelles techniques de résolution, assurez vous que l'on peut passer à une autre courbe, et les superposer pour les comparer.
 
-**Exercice 5.4** **difficile, même pas cap** Plus on a de répertoires, moins le diagramme des tailles de fichiers est lisible. Serait-il possible de zoomer sur un répertoire ? Bien sûr le zoom doit être animé... Un indice : considérez les bornes générales du dessin que nous changeons dans l'onglet principal.
+**Exercice 5.5** **difficile, même pas cap** Plus on a de répertoires, moins le diagramme des tailles de fichiers est lisible. Serait-il possible de zoomer sur un répertoire ? Bien sûr le zoom doit être animé... Un indice : considérez les bornes générales du dessin que nous changeons dans l'onglet principal.
