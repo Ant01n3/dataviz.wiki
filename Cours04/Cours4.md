@@ -290,7 +290,7 @@ Nous pouvons commencer à analyser les données un peu plus facilement avec cett
 
 Si on regarde bien, une ligne dont la pente monte de gauche à droite, indique qu'une équipe gagne un bon salaire pour des résultats moins bons, et inversement pour une ligne dont la pente descend. C'est la question basique que l'on peut se poser avec un tel affichage : l'équipe dépense-t-elle bien ses recettes ? Et la réponse étant oui ou non, un choix de couleur pourrait nous aider.
 
-**Exercice 4.1** Assurez vous que les lignes sont en rouge pour les équipes qui dépensent mal leurs recettes, et en bleu sinon.
+**Exercice 4.1** Assurez vous que les lignes sont en bleu pour les équipes qui dépensent mal leurs recettes, et en rouge sinon.
 
 ![Les équipes dépensent-elles bien leurs recettes ?](Cours04/bb_ex_4_1.png)
 
