@@ -191,7 +191,7 @@ void setup() {
 }
 ```
 
-La méthode `draw()` gère le fond, et l'appel à `repertoireSuivant()` ainsi qu'à `statut()`, dont nous parlerons ensuite. Pour lire les répertoire plus vite, nous pouvons ajouter une boucle autour de `repertoireSuivant()` de façon à scanner plus de répertoire à chaque itération dans `draw()`. Avec 12000 répertoires et `draw()` dessinant à 60 images par seconde, il nous faudrait 200 secondes pour lire la hiérarchie. Une boucle `for` appelant `repertoireSuivant()` 10 fois par exécution de `draw()` réduit ce temps à 20 secondes, plus le temps nécessaire à `scanne()`. Quelques essais permettent de régler correctement ce le nombre de tour idéal pour cette boucle, cela dépend de la machine. 
+La méthode `draw()` gère le fond, et l'appel à `repertoireSuivant()` ainsi qu'à `statut()`, dont nous parlerons ensuite. Pour lire les répertoires plus vite, nous pouvons ajouter une boucle autour de `repertoireSuivant()` de façon à scanner plus de répertoires à chaque itération dans `draw()`. Avec 12000 répertoires et `draw()` dessinant à 60 images par seconde, il nous faudrait 200 secondes pour lire la hiérarchie. Une boucle `for` appelant `repertoireSuivant()` 10 fois par exécution de `draw()` réduit ce temps à 20 secondes, plus le temps nécessaire à `scanne()`. Quelques essais permettent de régler correctement ce nombre de tours idéal pour cette boucle, cela dépend de la machine. 
 
 La méthode `statut()` dessine une barre de progression et nous informe sur l'avancée du processus de lecture :
 
@@ -221,11 +221,11 @@ void statut() {
 
 ## Une introduction au cartes arborescentes (treemaps)
 
-Il n'est pas rare de chercher combien d'espace de stockage est utilisé sur une unité de stockage. Les gestionnaires de fichier usuels ne sont pas très bon à cette tâche car leur rôle consiste surtout à nous montrer un répertoire individuel. Frustré par son disque dur perpétuellement plein, Ben Shneiderman, du laboratoire d'interaction humain-machine de l'Université du Maryland (HCIL, Human-Computer Interaction Laboratory) à créé un algorithme de subdivision de l'espace et de représentation des fichiers et répertoires pouvant l'aider. Il a nommé cette représentation *carte arborescente* ou *treemap*, elle a ensuite été réutilisée de nombreuses fois.
+Il n'est pas rare de chercher combien d'espace de stockage est utilisé sur une unité de stockage. Les gestionnaires de fichiers usuels ne sont pas très bons à cette tâche car leur rôle consiste surtout à nous montrer un répertoire individuel. Frustré par son disque dur perpétuellement plein, Ben Shneiderman, du laboratoire d'interaction humain-machine de l'Université du Maryland (HCIL, Human-Computer Interaction Laboratory) à créé un algorithme de subdivision de l'espace et de représentation des fichiers et répertoires pouvant l'aider. Il a nommé cette représentation *carte arborescente* ou *treemap*, elle a ensuite été réutilisée de nombreuses fois.
 
 ![Treemap](Cours05/million-treemap.jpg)
 
-Une historique de cette représentation peut être trouvée sur son [site](Cours05/http://www.cs.umd.edu/hcil/treemap-history/), ainsi que quelques jolies représentations alternatives :
+Un historique de cette représentation peut être trouvée sur son [site](Cours05/http://www.cs.umd.edu/hcil/treemap-history/), ainsi que quelques jolies représentations alternatives :
 
 ![Treemap de Voronoï](Cours05/voronoi.jpg)
 
@@ -251,7 +251,7 @@ Pour cet exemple, nous allons charger une liste de mots à partir d'un fichier e
 
 Ajoutez ce fichier au croquis, en vous assurant qu'il est bien dans le répertoire `data`.
 
-Pour utiliser la bibliothèque `treemap` il faut à la base connaître trois classes. La classe `SimpleMapItem` modélise un élément d'une carte (ici un mot). `SimpleMapModel` est une liste de `SimpleMapItem`. Une troisième classe `Treemap` à pour rôle de convertir des objets `SimpleMapModel` en une projection 2D affichable.
+Pour utiliser la bibliothèque `treemap` il faut à la base connaître trois classes. La classe `SimpleMapItem` modélise un élément d'une carte (ici un mot). `SimpleMapModel` est une liste de `SimpleMapItem`. Une troisième classe `Treemap` a pour rôle de convertir des objets `SimpleMapModel` en une projection 2D affichable.
 
 Créez un onglet `Mot` avec le code suivant :
 
@@ -277,7 +277,7 @@ class Mot extends SimpleMapItem {
 }
 ```
 
-Chaque `SimpleMapItem` fournit des valeurs `x`, `y`, `w` et `h` qui permettent de positionner et dimensionner un rectangle. La méthode `draw()` à implanter dessine l'item correspondant. Ici on se contente d'une rectangle blanc avec un texte en noir mais seulement si on a la place d'afficher le texte.
+Chaque `SimpleMapItem` fournit des valeurs `x`, `y`, `w` et `h` qui permettent de positionner et dimensionner un rectangle. La méthode `draw()` à implanter dessine l'item correspondant. Ici on se contente d'un rectangle blanc avec un texte en noir mais seulement si on a la place d'afficher le texte.
 
 Créez un autre onglet nommé `CarteDesMots` :
 
@@ -342,7 +342,7 @@ void draw() {
 
 ![Résultat](Cours05/treemap.png)
 
-Notez l'appel à `noLoop()`. Cette commande précise à Processing que la fonction `draw()` ne doit être exécutée qu'une seule fois. Notre contenu n'étant pas dynamique, cela ne sert à rien de l'afficher en boucle. Notez aussi l'utilisation de `strokeWeight()` avec des lignes moins épaisses qu'un pixel. Ceci n'est possible que parceque Processing utilise de l'anti-aliasing. Normalement cet anti-aliasing est activé via la commande `smooth()`. Mais c'est aussi la valeur par défaut. Attention cependant, tous les modes de rendu de Processing ne respectent pas forcément cette valeur par défaut.
+Notez l'appel à `noLoop()`. Cette commande précise à Processing que la fonction `draw()` ne doit être exécutée qu'une seule fois. Notre contenu n'étant pas dynamique, cela ne sert à rien de l'afficher en boucle. Notez aussi l'utilisation de `strokeWeight()` avec des lignes moins épaisses qu'un pixel. Ceci n'est possible que parce que Processing utilise de l'anti-aliasing. Normalement cet anti-aliasing est activé via la commande `smooth()`. Mais c'est aussi la valeur par défaut. Attention cependant, tous les modes de rendu de Processing ne respectent pas forcément cette valeur par défaut.
 
 Finalement, en quelques lignes de code, nous avons une représentation de 200000 mots. D'autres ensembles de données peuvent certainement facilement s'adapter à ce style de représentation. Notez que changer l'apparence du résultat consiste surtout à changer l'implantation de la méthode `draw()` de la classe `Mot`.
 
@@ -356,7 +356,7 @@ Commencez un nouveau croquis et importez la bibliothèque `treemap`.
 
 ## Lire la structure des répertoires (acquérir, analyser, filtrer, miner, représenter)
 
-Nous allons utiliser le code des deux exercices précédents. Commençons avec une classe `Fichier` représentant étendant la classe `SimpleMapItem`. Placez ce code dans un onglet `Fichier`. Ce code est très similaire à celui de `Mot`. Sa fonction est simple : contenir un objet de type `File` et gérer le dessin de ce dernier. Les coordonnées `x`, `y`, `w` et `h` sont converties dans la fonction `calcBoite()` en "coins", ce qui nous sera plus pratique par la suite si nous voulons zoomer dans un sous-répertoire.
+Nous allons utiliser le code des deux exercices précédents. Commençons avec une classe `Fichier` étendant la classe `SimpleMapItem`. Placez ce code dans un onglet `Fichier`. Ce code est très similaire à celui de `Mot`. Sa fonction est simple : contenir un objet de type `File` et gérer le dessin de ce dernier. Les coordonnées `x`, `y`, `w` et `h` sont converties dans la fonction `calcBoite()` en "coins", ce qui nous sera plus pratique par la suite si nous voulons zoomer dans un sous-répertoire.
 
 ```java
 class Fichier extends SimpleMapItem {
@@ -407,7 +407,7 @@ class Fichier extends SimpleMapItem {
 }
 ```
 
-Dans un autre onglet, nous allons créer une classe nommée `Repertoire`, où nous gérerons le chargement de la liste des fichiers d'un répertoire. Les contenus seront stockés sous la forme d'une liste de `Fichier` ou sous-`Repertoire`s. Comme `Repertoire` hérite de `Fichier` nous utiliserons pour l'instant ma méthode `draw()` de `Fichier`. Il n'est pas rare que le code de dessin des structures hiérarchiques soit dans les feuilles de la structure. Les branches sont souvent un élément structurel et n'ont pas forcément à être représentées.
+Dans un autre onglet, nous allons créer une classe nommée `Repertoire`, où nous gérerons le chargement de la liste des fichiers d'un répertoire. Les contenus seront stockés sous la forme d'une liste de `Fichier` ou sous-`Repertoire`s. Comme `Repertoire` hérite de `Fichier` nous utiliserons pour l'instant la méthode `draw()` de `Fichier`. Il n'est pas rare que le code de dessin des structures hiérarchiques soit dans les feuilles de la structure. Les branches sont souvent un élément structurel et ne doivent pas forcément être représentées.
 
 Le code est très similaire à celui que nous avons déjà créé pour lire récursivement une hiérarchie de fichiers, à une exception : la variable héritée `order` est utilisée pour sauvegarder l'ordre dans lequel les fichiers sont trouvés, et une variable `profondeur` est utilisée pour connaître  la profondeur du répertoire courant. La variable `order` est importante pour l'algorithme `treemap` qui essaye de conserver l'ordre des fichiers au mieux. La variable `profondeur` nous sera utile par la suite pour changer la représentation des éléments en fonction de leur profondeur. Enfin, la variable `contenuVisible` nous servira à savoir si le contenu d'un répertoire est affiché ou non.
 
@@ -545,7 +545,7 @@ Pour plus de précision, nous allons aussi changer le curseur en une croix :
 cursor(CROSS);
 ```
 
-Nous ne pouvons pas afficher l'objet courant directement dans la méthode `draw()` des objets `Fichier`. En effet, le texte doit être affiché après que toutes les boites soient affichées sous peine de voir disparaître le texte sous certaines boîtes. Une modification mineure de `draw()` dans l'onglet principal permet d'afficher le texte de l'élément courant, en partant du principe que `courant` sera modifié pendant l'affichage récursif des éléments :
+Nous ne pouvons pas afficher l'objet courant directement dans la méthode `draw()` des objets `Fichier`. En effet, le texte doit être affiché après que toutes les boîtes soient affichées sous peine de voir disparaître le texte sous certaines boîtes. Une modification mineure de `draw()` dans l'onglet principal permet d'afficher le texte de l'élément courant, en partant du principe que `courant` sera modifié pendant l'affichage récursif des éléments :
 
 ```java
 void draw() {
@@ -586,7 +586,7 @@ void draw() {
 }
 ```
 
-Bien sur on ne modifie `courant` que si le texte n'est pas déjà affiché. Il nous manque une fonction pour savoir si la souris est dans la boîte représentant le fichier :
+Bien sûr on ne modifie `courant` que si le texte n'est pas déjà affiché. Il nous manque une fonction pour savoir si la souris est dans la boîte représentant le fichier :
 
 ```java
 boolean contientSouris() {
@@ -608,7 +608,7 @@ boolean mousePressed() {
 }
 ```
 
-Si on clique-droit dans une fichier, c'est que le répertoire qui le contient doit maintenant cacher son contenu. La même méthode pour les répertoires est plus compliquée. La méthode `mousePressed()` doit d'abord vérifier que le contenu du répertoire est visible. Si oui, le clic est passé à chacun des éléments enfants. Si l'un d'eux est ciblé par le clic il retournera la valeur `true`. En revanche, si le contenu n'était pas encore visible, celui ci sera affiché. Enfin le clic droit si le contenu est caché, agira comme pour les fichier : on demande au répertoire parent de cacher son contenu.
+Si on clique-droit dans une fichier, c'est que le répertoire qui le contient doit maintenant cacher son contenu. La même méthode pour les répertoires est plus compliquée. La méthode `mousePressed()` doit d'abord vérifier que le contenu du répertoire est visible. Si oui, le clic est passé à chacun des éléments enfants. Si l'un d'eux est ciblé par le clic il retournera la valeur `true`. En revanche, si le contenu n'était pas encore visible, celui ci sera affiché. Enfin le clic droit si le contenu est caché, agira comme pour les fichiers : on demande au répertoire parent de cacher son contenu.
 
 ```java
 boolean mousePressed() { 
@@ -652,11 +652,11 @@ Les fonctions `cacheLeContenu()` et `montreLeContenu()` changent simplement la v
 
 ## Améliorer l'affichage (affiner)
 
-Les affichages noir&blancs on perdu de leur sex-appeal depuis 1984, et un peu de couleur donnera certainement au diagramme plus d'intérêt. Mais surtout, cela nous permettra d'apporter une information supplémentaire : permettre de bien différentier les boites les unes de autres. Notre perception est ainsi faite qu'il est plus aisé de différentier les blocs colorés que les lignes.
+Les affichages noirs&blancs ont perdu de leur sex-appeal depuis 1984, et un peu de couleur donnera certainement au diagramme plus d'intérêt. Mais surtout, cela nous permettra d'apporter une information supplémentaire : permettre de bien différencier les boîtes les unes des autres. Notre perception est ainsi faite qu'il est plus aisé de différencier les blocs colorés que les lignes.
 
 En général, ce n'est pas une très bonne idée d'utiliser plus de cinq ou six couleurs distinctes pour distinguer les éléments. Pour obtenir plus de couleurs un choix évident serait alors d'utiliser non pas l'espace de couleur RGB, mais l'espace TSV (Teinte-Saturation-Valeur ou HSB en anglais, Hue-Saturation-Brightness) et de diviser les 360 degrés de la teinte en incréments égaux pour le nombre de couleurs que nous désirons. 
 
-Nous réglerons les valeurs de saturation et valeur de façon à empêcher les couleurs de devenir ternes, en plaçant la saturation à 80% et la valeur entre 20% et 80%.
+Nous règlerons les valeurs de saturation et valeur de façon à empêcher les couleurs de devenir ternes, en plaçant la saturation à 80% et la valeur entre 20% et 80%.
 
 Dans la classe `Fichier`, ajoutez les attributs suivants :
 
@@ -665,7 +665,6 @@ color c;
 float teinte;
 float valeur;
 ```
-
 La fonction `majCouleur()` règle la couleur d'un élément en fonction de la couleur de son parent, et uniquement pour le niveau supérieur, nous utiliserons des teintes différentes. Pour les niveaux additionnels, des ombrages de la teinte seront utilisés :
 
 ```java
@@ -685,7 +684,7 @@ void majCouleurs() {
 }
 ```
 
-La teinte est calculée en projetant l'index de l'élément (variable `order` entre 0 et le nombre d'éléments) vers dans un intervalle entre 0 et 360. Très souvent, la teinte du modèle TSV est exprimée sur un cercle chromatique, et donc souvent en degrés entre 0 et 360. La valeur est réglée aléatoirement. La variable `c` stocke la couleur afin d'éviter de la recalculer à chaque appel à `draw()`. Si l'élément est l'élément racine, la couleur prend la teinte calculée et un valeur fixée à 80%. Les sous-éléments utilisent une valeur aléatoire.
+La teinte est calculée en projetant l'index de l'élément (variable `order` entre 0 et le nombre d'éléments) vers dans un intervalle entre 0 et 360. Très souvent, la teinte du modèle TSV est exprimée sur un cercle chromatique, et donc souvent en degrés entre 0 et 360. La valeur est réglée aléatoirement. La variable `c` stocke la couleur afin d'éviter de la recalculer à chaque appel à `draw()`. Si l'élément est l'élément racine, la couleur prend la teinte calculée et une valeur fixée à 80%. Les sous-éléments utilisent une valeur aléatoire.
 
 Dans la méthode `draw()` de `Fichier`, `fill(255)` doit être remplacé par `fill(c)`. Dans `dessinerTitre()` nous utiliserons `fill(255, 200)` plutôt qu'un texte noir, cela nous donnera un texte blanc, légèrement transparent.
 
@@ -711,7 +710,7 @@ Le dessin des bordures pour chaque fichier n'est plus utile, ajoutez aussi `noSt
 
 **Exercice 5.1** **à rendre** Notre affichage commence à être lisible mais une difficulté se pose : il est parfois difficile de savoir dans quel répertoire on se trouve. Pouvez vous ajouter une bordure ou un titre spécifique autour du répertoire courant où se trouve la souris ?
 
-**Exercice 5.2** **à rendre** Les variations d'intensité de couleur (la partie valeur du modèle de couleur TSV) sont actuellement aléatoires. Il serait plus utile qu'elles ait un sens. Pouvez vous utiliser l'intensité pour indiquer l'âge relatifs des fichiers d'un répertoire ? (Utilisez la méthode `File.lastModified()`). Bien entendu parfois les fichiers sont tous à la même date. Dans ce cas, il serait intéressant de les trier par date et d'utiliser l'ordre comme échelle de valeur d'intensité. Certains répertoires contiennent des fichiers dont les dates sont très éloignées. Certains fichiers sont très vieux, d'autres très récents. Une échelle de valeurs logarithmique peut alors être utile.
+**Exercice 5.2** **à rendre** Les variations d'intensité de couleur (la partie valeur du modèle de couleur TSV) sont actuellement aléatoires. Il serait plus utile qu'elles aient un sens. Pouvez vous utiliser l'intensité pour indiquer l'âge relatif des fichiers d'un répertoire ? (Utilisez la méthode `File.lastModified()`). Bien entendu parfois les fichiers sont tous à la même date. Dans ce cas, il serait intéressant de les trier par date et d'utiliser l'ordre comme échelle de valeur d'intensité. Certains répertoires contiennent des fichiers dont les dates sont très éloignées. Certains fichiers sont très vieux, d'autres très récents. Une échelle de valeurs logarithmique peut alors être utile.
 
 **Exercice 5.3** **à rendre** En I.A. vous apprenez à implanter des méthodes de résolution du problème des *n-reines*. Réalisez une infographie permettant de visualiser le temps *moyen* de calcul d'UNE solution en fonction de `n`. Vous aurez donc une *série temporelle* avec sur l'axe des Y le temps de calcul et sur l'axe des X la taille du problème `n`. Au fil des nouvelles techniques de résolution, assurez vous que l'on peut passer à une autre courbe, et les superposer pour les comparer.
 
