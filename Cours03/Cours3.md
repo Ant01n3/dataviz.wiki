@@ -505,7 +505,7 @@ et retirer toute commande `strokeWeight()`, `stroke()` et `noFill()` de nos mét
 
 ![Remplissage sous la courbe](Cours03/ex_3_4.png)
 
-**Exercice 3.5** Lorsqu'on passe d'une courbe à l'autre, les courbes changent sans transition. Cela rend leur comparaison difficile. Utilisez la classe `Integrator` que nous avons déjà utilisé au cours 2 pour réaliser une transition fluide entre les courbes. Notez que le nombre de points de chaque courbe est bien entendu le même. Vous aurez certainement besoin de régler l'attraction des `Integrator` à *0.1* ou *0.2* sous peine de voir leur comportement de "ressort" apparaître.
+**Exercice 3.5** Lorsqu'on passe d'une courbe à l'autre, les courbes changent sans transition. Cela rend leur comparaison difficile. Utilisez la classe `Integrator` que nous avons déjà utilisée au cours 2 pour réaliser une transition fluide entre les courbes. Notez que le nombre de points de chaque courbe est bien entendu le même. Vous aurez certainement besoin de régler l'attraction des `Integrator` à *0.1* ou *0.2* sous peine de voir leur comportement de "ressort" apparaître.
 
 ![Transitions entre les courbes.](Cours03/SerieTempAnim.gif)
 
